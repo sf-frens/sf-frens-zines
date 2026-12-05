@@ -1,0 +1,51 @@
+---
+import "../../styles/print.css";
+
+const url =
+  "https://drive.google.com/file/d/12SomptaelypR7PlkCSNMeQJw5x5QH5_i/view?usp=sharing";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content="zines by sf frens" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="generator" content={Astro.generator} />
+    <title>sf frens zines - print your own</title>
+  </head>
+  <body>
+    <h1>Missed out on a zine?<br />Want to print your own?</h1>
+    <div class="card">
+      <div
+        id="qr"
+        role="img"
+        aria-label="QR code linking to the printable zine on Google Drive"
+        data-url={url}
+      >
+      </div>
+    </div>
+    <p class="scan">Scan me!</p>
+    <script
+      is:inline
+      src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"
+    ></script>
+    <script is:inline>
+      {
+        const el = document.getElementById("qr");
+        const q = qrcode(0, "M");
+        q.addData(el.dataset.url);
+        q.make();
+        const n = q.getModuleCount();
+        let d = "";
+        for (let r = 0; r < n; r++)
+          for (let c = 0; c < n; c++)
+            if (q.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
+        el.innerHTML = `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path d="${d}" fill="black"/></svg>`;
+      }
+    </script>
+  </body>
+</html>
